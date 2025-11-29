@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tharvin Sulthana R - AI Developer Portfolio</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      @keyframes fadeIn {
+        0% {
+          opacity: 0;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Poppins", sans-serif;
+        background-color: #eee9d3;
+        color: #333;
+        /* IMPORTANT: Replace 'm.jpeg' with your own background image file */
+        background-image: url("m.jpeg");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        opacity: 0;
+        animation: fadeIn 1s forwards;
+      }
+
+      /* Responsive styles */
+      @media (min-width: 600px) {
+        body {
+          font-size: 18px;
+        }
+        header {
+          padding: 20px 30px;
+        }
+        h1 {
+          font-size: 2rem;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        body {
+          font-size: 20px;
+        }
+        header {
+          padding: 30px 40px;
+        }
+        h1 {
+          font-size: 2.5rem;
+        }
+      }
+
+      header {
+        position: fixed;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 30px;
+        background-color: rgba(0, 0, 0, 0.8);
+        border-bottom: 2px solid #89cee7;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        z-index: 10000;
+      }
+
+      header h1 {
+        font-size: 2rem;
+        font-weight: 600;
+        color: #e1e1e1;
+        margin: 0;
+      }
+
+      nav {
+        display: flex;
+        gap: 20px;
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      nav a {
+        color: #a8a8d8;
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: 30px;
+        transition: all 0.3s ease;
+      }
+
+      nav a:hover {
+        background-color: #5c6bc0;
+        color: #fff;
+      }
+
+      .section {
+        padding: 100px 30px;
+        text-align: center;
+        opacity: 0;
+        transform: translateY(50px);
+        transition: all 0.8s ease-out;
+        background-color: rgba(228, 222, 197, 0.975);
+        color: #333;
+        border-radius: 15px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        margin-bottom: 50px;
+        min-width: 300px;
+      }
+
+      .section.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .section-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .section-content h2 {
+        font-size: 2.5rem;
+        color: #5c6bc0;
+        margin-bottom: 20px;
+      }
+
+      .section-content p {
+        font-size: 1.1rem;
+      }
+
+      /* Home Section Styling */
+      .home-section {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 100vh;
+        background-color: #e1e1d0;
+        padding: 0 10%;
+        font-family: "Poppins", sans-serif;
+      }
+
+      .left h1 {
+        font-size: 60px;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: #333;
+      }
+
+      .right {
+        text-align: center;
+      }
+
+      .right img {
+        width: 250px;
+        height: auto;
+        border-radius: 50%;
+        border: 5px solid #007bff;
+        box-shadow: 0px 0px 20px rgba(0, 123, 255, 0.3);
+      }
+
+      .right p {
+        margin-top: 20px;
+
+        font-size: 20px;
+        color: #555;
+        max-width: 300px;
+      }
+
+      /* Skills Section Styling */
+      .skills-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        text-align: left;
+      }
+
+      .skill-group {
+        background-color: #e9edde;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+      }
+
+      .skill-group:hover {
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      .skill-group h3 {
+        font-size: 1.5rem;
+        color: #5c6bc0;
+        margin-bottom: 15px;
+        border-bottom: 2px solid #e18181;
+        padding-bottom: 5px;
+      }
+
+      .skill-group ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .skill-group li {
+        font-size: 1rem;
+        margin-bottom: 8px;
+        color: #555;
+      }
+
+      .skill-group li::before {
+        content: "•";
+        color: #ff9800; /* Accent color */
+        font-weight: bold;
+        display: inline-block;
+        width: 1em;
+        margin-left: -1em;
+      }
+
+      /* Contact Section Styling */
+      #contact {
+        background-color: #9ab3dc;
+        padding: 40px 20px;
+        text-align: center;
+      }
+
+      #contact h2 {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 20px;
+      }
+
+      .contact-info {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        justify-items: center;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .contact-item {
+        background-color: #fff;
+        border-radius: 8px;
+        padding: 15px;
+        box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        text-align: left;
+      }
+
+      .contact-item i {
+        font-size: 24px;
+        color: #102495;
+        margin-right: 10px;
+      }
+
+      .contact-item p {
+        font-size: 16px;
+        font-weight: 600;
+        color: hsl(206, 63%, 50%);
+        display: flex;
+        align-items: center;
+      }
+
+      .contact-item a {
+        text-decoration: none;
+        color: #5c6bc0;
+        transition: all 0.3s ease;
+        margin-left: 5px;
+      }
+
+      .contact-item a:hover {
+        color: #333;
+      }
+
+      /* Small screen adjustments */
+      @media (max-width: 768px) {
+        .home-section {
+          flex-direction: column;
+          padding: 0 5%;
+          height: auto;
+          padding-top: 100px;
+          padding-bottom: 50px;
+        }
+        .left h1 {
+          font-size: 40px;
+        }
+        .right img {
+          width: 200px;
+        }
+        .right p {
+          font-size: 18px;
+        }
+        .contact-info {
+          grid-template-columns: 1fr;
+        }
+        .skills-container {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+  />
+  <body>
+    <header>
+      <h1 id="typed-name"></h1>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <div id="home" class="home-section">
+      <div class="left">
+        <h1>AI DEVELOPER |</h1>
+        <br />
+        <h1>DATA SCIENTIST</h1>
+      </div>
+
+      <div class="right">
+        <img
+          src="./media/WhatsApp Image 2025-11-28 at 8.53.19 PM.jpeg"
+          alt="Tharvin Sulthana R"
+        />
+        <p>
+          Hello, I'm <strong>Tharvin Sulthana R</strong>, an AI Developer
+          specializing in Deep Learning. I build detections projects in AI to
+          solve real-world problems.
+        </p>
+      </div>
+    </div>
+
+    <div id="about" class="section">
+      <div class="section-content">
+        <h2>About Me</h2>
+        <p>
+          I developed an advanced Pneumonia Detection System using YOLOv8,
+          focusing on real-time medical image analysis. The model was trained on
+          chest X-ray datasets to accurately detect pneumonia-infected regions
+          with high precision and faster inference. To enhance interpretability,
+          I integrated Grad-CAM heatmap visualization, which highlights the
+          exact areas of infection, allowing doctors or users to clearly
+          understand why the model made a certain prediction. This combination
+          of YOLOv8 and heatmaps improved both model transparency and user
+          trust.
+          <br /><br />
+          In addition to YOLOv8, I designed a Convolutional Neural Network (CNN)
+          model to compare traditional deep learning performance with modern
+          object detection frameworks. The CNN model was built with optimized
+          layers, regularization techniques, and tuned hyperparameters to
+          achieve strong classification accuracy. By evaluating both models, I
+          gained deeper insights into detection vs. classification approaches,
+          model strengths, weaknesses, and real-world applicability in medical
+          diagnosis.
+          <br /><br />
+          To deploy the entire system, I used the Flask framework in Python,
+          showcasing my strong backend and integration skills. I developed a
+          clean and efficient web interface where users can upload X-ray images
+          and instantly receive detection results along with heatmap
+          explanations. I focused on delivering high-performance solutions,
+          ensuring fast model loading, smooth inference time, and reliable
+          outputs even on limited hardware. This project demonstrates my
+          expertise in deep learning, model deployment, and building practical
+          healthcare solutions using advanced AI techniques.
+        </p>
+      </div>
+    </div>
+
+    <div id="projects" class="section" style="background-color: #e6e7d8">
+      <div class="section-content">
+        <h2 class="text-4xl text-[#5c6bc0] font-semibold mb-6">Projects</h2>
+        <p class="text-lg text-[#333] mb-6 leading-relaxed">
+          Key AI/ML solutions I have built to address real-world challenges.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-8">
+          <div
+            class="bg-white p-6 rounded-lg shadow-lg transform transition duration-500 hover:scale-105"
+          >
+            <h3 class="text-2xl font-semibold text-[#5c6bc0]">
+              PNEUMONIA DETECTION (YOLOv8 with Grad-CAM)
+            </h3>
+            <p class="text-gray-700 mt-2">
+              PNEUMONIA DETECTION IN CHEST X RAYS USING YOLOVERSION 8 WITH
+              HEATMAP VISUALIZATION
+            </p>
+            <video class="w-full mt-4 rounded-lg" controls>
+              <source
+                src="./media/2025_11_27_16_11_14_439.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support the video tag.
+            </video>
+            <a
+              href="https://github.com/YOUR_GITHUB_USERNAME/YOLOv8-Pneumonia-Detection"
+              target="_blank"
+              class="block mt-4 text-right text-[#5c6bc0] font-semibold hover:underline"
+              >View Project</a
+            >
+          </div>
+
+          <div
+            class="bg-white p-6 rounded-lg shadow-lg transform transition duration-500 hover:scale-105"
+          >
+            <h3 class="text-2xl font-semibold text-[#5c6bc0]">
+              PNEUMONIA DETECTION (CNN Classification)
+            </h3>
+            <p class="text-gray-700 mt-2">
+              PNEUMONIA DETECTION USING CNN CHEST X RAYS
+            </p>
+            <video class="w-full mt-4 rounded-lg" controls>
+              <source
+                src="./media/2025_11_26_22_07_43_201.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support the video tag.
+            </video>
+            <a
+              href="https://github.com/YOUR_GITHUB_USERNAME/CNN-Pneumonia-Classification"
+              target="_blank"
+              class="block mt-4 text-right text-[#5c6bc0] font-semibold hover:underline"
+              >View Project</a
+            >
+          </div>
+
+          <div
+            class="bg-white p-6 rounded-lg shadow-lg transform transition duration-500 hover:scale-105"
+          >
+            <h3 class="text-2xl font-semibold text-[#5c6bc0]">
+              WASTE MANAGEMENT SOLUTION
+            </h3>
+            <p class="text-gray-700 mt-2">
+              REAL LIFE SOLUTION FOR WASTE MANAGEMENT Hackathon 2025
+            </p>
+            <video class="w-full mt-4 rounded-lg" controls>
+              <source
+                src="./media/WhatsApp Video 2025-11-28 at 8.57.31 PM.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support the video tag.
+            </video>
+            <a
+              href="https://github.com/YOUR_GITHUB_USERNAME/Waste-Management-AI"
+              target="_blank"
+              class="block mt-4 text-right text-[#5c6bc0] font-semibold hover:underline"
+              >View Project</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="skills" class="section">
+      <div class="section-content">
+        <h2 class="text-4xl text-[#5c6bc0] font-semibold mb-6">
+          Technical Skills
+        </h2>
+        <div class="skills-container">
+          <div class="skill-group">
+            <h3>Programming Languages</h3>
+            <ul>
+              <li>PYTHON</li>
+              <li>C++</li>
+              <li>C</li>
+              <li>SQL</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Artificial Intelligence</h3>
+            <ul>
+              <li>DEEP LEARNING</li>
+              <li>DATA SCIENCE</li>
+              <li>Object Detection (YOLO)</li>
+              <li>Image Classification (CNN)</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>UI Development & Tools</h3>
+            <ul>
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>Flask Framework</li>
+              <li>Deployment (Docker, Cloud)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="contact" class="section">
+      <div class="section-content">
+        <h2>Contact Me</h2>
+        <div class="contact-info">
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <p>
+              Email:
+              <a href="mailto:tharvinsulthana@gmail.com"
+                >tharvinsulthana@gmail.com</a
+              >
+            </p>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-phone"></i>
+            <p>Phone: <a href="tel:+918807961430">+91 8807961430</a></p>
+          </div>
+          <div class="contact-item">
+            <i class="fab fa-linkedin"></i>
+            <p>
+              LinkedIn:
+              <a href="tharvinsulthana" target="_blank"
+                >Your LinkedIn Profile</a
+              >
+            </p>
+          </div>
+          <div class="contact-item">
+            <i class="fab fa-github"></i>
+            <p>
+              GitHub:
+              <a href="https://github.com/Tharvin-1430" target="_blank"
+                >Your GitHub ID</a
+              >
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Function to handle the intersection observer for fade-in effect
+        const sections = document.querySelectorAll(".section");
+        const observerOptions = {
+          root: null,
+          rootMargin: "0px",
+          threshold: 0.1,
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("active");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, observerOptions);
+
+        sections.forEach((section) => {
+          observer.observe(section);
+        });
+
+        // Typed.js for the name in the header
+        if (document.getElementById("typed-name")) {
+          new Typed("#typed-name", {
+            strings: ["Tharvin Sulthana R"],
+            typeSpeed: 50,
+            loop: false,
+            showCursor: true,
+            cursorChar: "|",
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
